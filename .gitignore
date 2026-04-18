@@ -1,0 +1,40 @@
+# === Python cache and compiled files ===
+__pycache__/
+*.py[cod]
+*.pyo
+
+# === Virtual environments ===
+env/
+venv/
+.venv/
+ENV/
+.Python
+
+# === Pytest cache ===
+.pytest_cache/
+.cache/
+
+# === VSCode and IDEs ===
+.vscode/
+.idea/
+
+# === OS-specific ===
+.DS_Store
+Thumbs.db
+
+# === Environment and secrets ===
+.env
+config.yaml  # contains bucket info – don't commit this if it includes sensitive config
+
+# === Build / distribution ===
+dist/
+build/
+*.egg-info/
+
+# === Logs and temp files ===
+*.log
+*.tmp
+
+# === Project-specific ===
+runs/
+artifacts/

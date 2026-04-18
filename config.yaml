@@ -1,0 +1,35 @@
+paths:
+  cleaned_data: artifacts/cleaned_data.csv
+  eda_dir: artifacts/eda
+  model_dir: artifacts/models
+
+train_config:
+  target_column: class
+  test_size: 0.2
+  random_state: 42
+  model_types: ["xgboost", "randomforest"]
+  rf: 
+    n_estimators: 100
+    max_depth: 10
+  xgb:
+    n_estimators: 200
+    max_depth: 7
+    learning_rate: 0.1
+    eval_metric: logloss
+
+score_model:
+  probability_column: y_pred_proba
+  label_column: y_true
+
+evaluate_performance:
+  metrics:
+    - auc
+    - accuracy
+    - confusion_matrix
+    - classification_report
+  output_format:
+    confusion_matrix:
+      index: ['Actual negative', 'Actual positive']
+      columns: ['Predicted negative', 'Predicted positive']
+
+# aws config is removed for security purposes 
